@@ -4,7 +4,7 @@ Connect an MCP client to The Card API with the API key you already use.
 
 **Endpoint:** `https://mcp.thecardapi.com/api/mcp`
 
-The server name is `thecardapi-mcp`, version 2.0.0. It exposes two tools.
+The server name is `thecardapi-mcp`, version 2.0.1. It exposes four tools.
 
 ## Tools
 
@@ -18,7 +18,11 @@ The response does not include card images.
 
 Your key’s plan applies. The history window and the daily row allowance are the same ones the API enforces. When the allowance or request limit is reached, the tool result has `isError: true`. That result is not sales data.
 
-Only these two tools are available. The server rejects any other name, including `search_cards`, `grade_impact_analysis`, `grader_comparison`, `price_momentum`, and `grading_value_calculator`.
+`get_catalog_card` returns one Catalog printing by the `id` from `find_catalog_cards`. Pass its `ucid` to `search_sales` for sales of that exact card, or its `card_family_id` as `cfid` for every version of the card.
+
+`get_sale` returns one sale by the `id` from `search_sales`.
+
+Only these four tools are available. The server rejects any other name, including `search_cards`, `grade_impact_analysis`, `grader_comparison`, `price_momentum`, and `grading_value_calculator`.
 
 ## Claude Desktop
 
